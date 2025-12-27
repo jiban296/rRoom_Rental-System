@@ -1,0 +1,97 @@
+ * {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+        }
+
+        .container {
+            width: 800px;
+            height: 500px;
+            background: #fff;
+            display: flex;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+
+        .form-container {
+            flex: 1;
+            padding: 50px;
+        }
+
+        .form-container h2 {
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-container input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .form-container button {
+            width: 100%;
+            padding: 12px;
+            background: #6a11cb;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .form-container button:hover {
+            background: #5a0eb7;
+        }
+
+        .side-panel {
+            flex: 1;
+            background: #6a11cb;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px;
+            border-top-right-radius: 15px;
+            border-bottom-right-radius: 15px;
+        }
+
+        .side-panel h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .side-panel p {
+            margin-bottom: 30px;
+        }
+
+        .side-panel button {
+            padding: 12px 30px;
+            background: #fff;
+            color: #6a11cb;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .side-panel button:hover {
+            background: #f0f0f0;
+        }

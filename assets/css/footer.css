@@ -1,0 +1,31 @@
+/* Base container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Footer */
+footer {
+    background-color: black;
+    color: #fff;
+    padding: 2rem 0;
+    text-align: center;
+    margin-top:0;
+}
+
+.footer-logo span {
+    color: #f4b400;
+}
+
+.social-icons a {
+    color: #fff;
+    margin: 0 0.5rem;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: #f4b400;
+}

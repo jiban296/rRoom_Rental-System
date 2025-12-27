@@ -1,0 +1,295 @@
+
+/* header.css - Modern Header Styles for RoomRental */
+
+/* Base Header Styles */
+header {
+    background: #060606;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between; /* key change: space-between to push logo left & nav right */
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Logo Styles */
+.logo {
+    font-size: 50px;
+    font-weight: 700;
+    color: #8f4504;
+    text-decoration: none;
+    display: flex;
+    align-items: center; /* center aligns on same line */
+}
+
+.logo span {
+    color: #f4f0f0;
+}
+
+/* Navigation Styles */
+.navbar {
+    display: flex;
+    align-items: center;
+    color: #f4f0f0;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 25px;
+}
+
+.navbar a {
+    color: #eff2f6;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 5px 0;
+}
+
+
+.navbar ul li a.active {
+    color: #3b82f6; /* blue-500 */
+    font-weight: 500;
+}
+
+.navbar ul li a.active:after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #3b82f6; /* blue-500 */
+    border-radius: 2px;
+    animation: fadeIn 0.3s ease;
+}
+
+
+.navbar a:hover {
+    color: #3498db;
+}
+
+.navbar a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #3498db;
+    transition: width 0.3s ease;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* Auth Button Styles */
+.auth-buttons {
+    display: flex;
+    gap: 15px;
+    margin-left: 30px;
+}
+
+.btn {
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-login {
+    background: #3498db;
+    /* border: 1px solid #3498db; */
+    color: #3498db;
+
+}
+
+.btn-login:hover {
+    background: rgba(52, 152, 219, 0.1);
+}
+
+.btn-register {
+    background: #3498db;
+    border: 1px solid #3498db;
+    color: white;
+}
+
+.btn-register:hover {
+    background: #2980b9;
+    border-color: #2980b9;
+}
+
+/* User Profile Styles */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    position: relative;
+}
+
+.profile-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #E67514;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    padding: 10px 0;
+    min-width: 200px;
+    display: none;
+    z-index: 100;
+}
+
+.user-profile:hover .profile-dropdown {
+    display: block;
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 8px 20px;
+    color: #2c3e50;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.profile-dropdown a:hover {
+    background: #f8f9fa;
+    color: #3498db;
+}
+
+.profile-dropdown i {
+    margin-right: 10px;
+    width: 18px;
+    text-align: center;
+}
+
+/* Mobile Menu Styles */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: #f4f0f0;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+    .navbar ul {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: block;
+    }
+    
+    .navbar {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        flex-direction: column;
+        align-items: flex-start;
+        clip-path: circle(0% at 100% 0);
+        transition: clip-path 0.4s ease;
+    }
+    
+    .navbar.active {
+        clip-path: circle(150% at 100% 0);
+    }
+    
+    .navbar ul {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+    
+    .auth-buttons {
+        margin-left: 0;
+        margin-top: 20px;
+        width: 100%;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* Active nav item styling */
+.navbar ul li a {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.navbar ul li a.active {
+    color: #3b82f6; /* blue-500 */
+    font-weight: 500;
+}
+
+.navbar ul li a.active:after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #3b82f6; /* blue-500 */
+    border-radius: 2px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scaleX(0); }
+    to { opacity: 1; transform: scaleX(1); }
+}
+
+/* Hover effects */
+.navbar ul li a:not(.active):hover {
+    color: #3b82f6; /* blue-500 */
+}
+
+/* Mobile menu active state */
+.navbar.active {
+    display: block;
+}
